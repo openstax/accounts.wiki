@@ -1,0 +1,2 @@
+- https://github.com/openstax/openstax_salesforce
+- https://github.com/openstax/path_prefixer
