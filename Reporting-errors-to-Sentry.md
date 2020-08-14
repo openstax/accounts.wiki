@@ -1,0 +1,1 @@
+See https://docs.sentry.io/clients/ruby/usage/
