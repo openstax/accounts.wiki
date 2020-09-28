@@ -1,6 +1,7 @@
 The educator sign up flow is generally divided into four steps. 
 
-Step 1
+## Step 1
+![](file:///Users/bryaneli/Desktop/SShots/accounts%20screnshots/step%201.png)
 
 User types in this information:
 First name
