@@ -1,3 +1,5 @@
+# From the frontend perspective
+
 The educator sign up flow is generally divided into four steps. 
 
 ## Step 1
@@ -21,23 +23,7 @@ At this point, Accounts creates an “unverified” account for the user, and an
 User types in this information (unless they decide to click on the link sent in the email instead, which results in the same outcome):
 * PIN
 
-At this point, when the user enters the correct pin, their account gets activated/verified. No one will be able to take away this account’s email address. More importantly, a new Lead gets sent to salesforce with all of the user’s information that we have so far. That is:
-* first_name
-* last_name
-* phone
-* email
-* source
-* application_source
-* role
-* os_accounts_id
-* accounts_uuid
-* school
-* verification_status
-* finalize_educator_signup
-* needs_cs_review
-* newsletter
-* newsletter_opt_in
-
+At this point, when the user enters the correct pin, their account gets activated/verified. No one will be able to take away this account’s email address. More importantly, a new Lead gets sent to salesforce with all of the user’s information that we have so far.
 Since we don’t know the user’s school yet, Accounts sends “unknown to Accounts” as the school name (because a school name is required by Salesforce, otherwise a Lead cannot be created). The verification status is `pending_faculty`, `finalize_educator_signup` is false because they haven’t completed all four steps of the sign up flow, and the role is “instructor”.
 
 
@@ -61,3 +47,38 @@ Books you've used in your courses
 However, not all of this information comes in every time. For example, if the user selects “Other” as their role, then the only field that they have the opportunity to provide us with is their role name.
 
 Then, when the user submits this form Accounts makes another update to the salesforce lead for the user, and the user is then “finalized”, at which point salesforce automation should create a Contact for the Lead.
+
+# From the salesforce perspective
+
+## Step 1
+
+
+## Step 2
+
+
+## Step 3
+
+
+## Step 4
+
+
+
+------------------------------
+
+### This is the information that gets posted to salesforce in Step 2
+
+* `FirstName`
+* `LastName`
+* `Phone`
+* `Email`
+* `LeadSource`
+* `Application_Source__c`
+* `Role__c`
+* `OS_Accounts_ID__c`
+* `accounts_uuid_c__c`
+* `Company`
+* `FV_Status__c`
+* `FV_Final__c`
+* `Needs_CS_Review__c`
+* `Newsletter__c`
+* `Newsletter_Opt_In__c`
