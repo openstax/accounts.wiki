@@ -22,21 +22,21 @@ User types in this information (unless they decide to click on the link sent in 
 * PIN
 
 At this point, when the user enters the correct pin, their account gets activated/verified. No one will be able to take away this account’s email address. More importantly, a new Lead gets sent to salesforce with all of the user’s information that we have so far. That is:
-         first_name: user.first_name,
-         last_name: user.last_name,
-         phone: user.phone_number,
-         email: user.best_email_address_for_CS_verification,
-         source: SALESFORCE_INSTRUCTOR_ROLE,
-         application_source: referring_app_name,
-         role: user.role,
-         os_accounts_id: user.id,
-         accounts_uuid: user.uuid,
-         school: user.most_accurate_school_name,
-         verification_status: user.faculty_status,
-         finalize_educator_signup: user.is_profile_complete?,
-         needs_cs_review: user.is_educator_pending_cs_verification?,
-         newsletter: user.receive_newsletter?,
-         newsletter_opt_in: user.receive_newsletter?
+* first_name
+* last_name
+* phone: user.phone_number,
+* email
+* source: SALESFORCE_INSTRUCTOR_ROLE
+* application_source: referring_app_name
+* role
+* os_accounts_id: user.id
+* accounts_uuid: user.uuid
+* school
+* verification_status
+* finalize_educator_signup: user.is_profile_complete?
+* needs_cs_review
+* newsletter
+* newsletter_opt_in
 
 Since we don’t know the user’s school yet, Accounts sends “unknown to Accounts” as the school name (because a school name is required by Salesforce, otherwise a Lead cannot be created). The verification status is pending_faculty. finalize_educator_signup is false because they haven’t completed all four steps of the sign up flow. The role is “instructor”.
 
