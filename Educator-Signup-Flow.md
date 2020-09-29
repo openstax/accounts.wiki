@@ -59,11 +59,11 @@ The most important piece of information that users have the opportunity to enter
 
 What happens in the backend:
 - **In the ideal scenario**, the user gets instantly verified by SheerID. SheerID sends us the user’s `Verification ID` in a web request to Accounts
-- Using the user's SheerID `Verification ID`, we make an API request to gather the user's _verification status_ and their school's official name according to SheerID. If the user updated their first name or last name, then we also update those fields in Accounts because we trust SheerID. Then we update the user’s Salesforce Lead with the new and the updated information. The user’s account is not yet “finalized” though, even if they are verified by SheerID mainly because we do not yet know the books (aka. “subjects”) that they have adopted or are interested in adopting.
+- Using the SheerID `Verification ID`, we make an API request to gather the user's _verification status_ and their school's official name according to SheerID. If the user updated their first name and/or last name, then we also update those fields in Accounts because we trust SheerID. Then we update the user’s Salesforce Lead with the new and the updated information. The user’s account is not yet “finalized” though, even if they are verified by SheerID, mainly because we do not yet know the books (aka. “subjects”) that they have adopted or are interested in adopting until step 4.
 
 ## Step 4
 
-The final step is to get the last pieces of information from the user, mainly the books they have adopted or are interested in adopting.
+The final step is to get the pieces of information that Salesforce needs from the user in order to build a `Contact`, most importantly, the books they are using or the ones they are interested in using.
 
 The user has the opportunity to give us this information:
 
@@ -74,9 +74,13 @@ The user has the opportunity to give us this information:
 * Total number of students you teach per semester
 * Books you've used in your courses
 
-However, not all of those fields will show up for the user every time, it depends on what the user selects for the previous field. For example, if the user selects "Other" as their role for the first question, then the only field they will see is "Role name" which they can type in.
+However, not all of those fields will show up for the user every time; it depends on what the user selects for the previous field. For example, if the user selects "Other" as their role for the first question, then the only field they will see is "Role name" which they can type in.
 
-Then, when the user submits this form, Accounts makes another update to the salesforce lead for the user, and the user is then “finalized”, at which point salesforce automation should create a Contact for the Lead.
+What happens in the backend:
+- Accounts makes another update to the salesforce lead for the user with the new information, and the user is then “finalized”.
+
+What happens in Salesforce:
+- The salesforce automation should now create a Contact for the Lead — using information _from_ the Lead. If the lead's _faculty status_ was set to Approved, then the Contact should be set to `approved_faculty`.
 
 # From the salesforce perspective
 
