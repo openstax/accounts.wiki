@@ -53,28 +53,30 @@ The user has the opportunity to type in this information:
 * Last name
 
 
-But do note that the first name, last name, and email address are pre-populated using what information the user previously provided us with in step 1. However, the email address is not editable, and if they edit their first or last name, it will happen in the background until SheerID posts a web request with that information which typically is immediate and happens successfully, but if there is an error, then it could result in a data loss; we would never get that user's information.
+But do note that the first name, last name, and email address are pre-populated using what information the user previously provided us with in step 1. However, the email address is not editable, and if they edit their first or last name, it will be updated in the background until SheerID posts a web request with that information which, typically, is immediate and happens successfully, but if there is an error, then it could potentially result in data loss; we would never get that user's information.
 
-
-The most important piece of information that users have the opportunity to provide us with in this screen is their school’s name from which they got their email address.
+The most important piece of information that users have the opportunity to enter in this screen is their school’s name. The school name must correspond to the school that provided their email address.
 
 What happens in the backend:
-- **In the ideal scenario**, the user gets instantly verified by SheerID. SheerID sends us the user’s verification in a web request to Accounts
-- Using the user's SheerID verification id, the user’s approval and their school name. And if the user changed their country or first name or last name, then we also update those fields in Accounts because we trust SheerID. Then we update the user’s Salesforce Lead with the new and the updated information. The user’s account is not yet “finalized” though, even if they are verified by SheerID because we do not yet know the books (aka. “subjects”) that they have adopted or are interested in adopting.
+- **In the ideal scenario**, the user gets instantly verified by SheerID. SheerID sends us the user’s `Verification ID` in a web request to Accounts
+- Using the user's SheerID `Verification ID`, we make an API request to gather the user's _verification status_ and their school's official name according to SheerID. If the user updated their first name or last name, then we also update those fields in Accounts because we trust SheerID. Then we update the user’s Salesforce Lead with the new and the updated information. The user’s account is not yet “finalized” though, even if they are verified by SheerID mainly because we do not yet know the books (aka. “subjects”) that they have adopted or are interested in adopting.
 
 ## Step 4
 
-The last and final step is to get the last pieces of information from the user, mainly the books they have adopted or are interested in adopting and their specific educator role (Instructor, Administrator, Other educational staff).
+The final step is to get the last pieces of information from the user, mainly the books they have adopted or are interested in adopting.
 
-The information that the user has the opportunity to give us at this point is:
-Which of the following best describes your role?
-How are textbooks chosen at your institution?
-How are you using OpenStax?
-Total number of students you teach per semester 
-Books you've used in your courses
-However, not all of this information comes in every time. For example, if the user selects “Other” as their role, then the only field that they have the opportunity to provide us with is their role name.
+The user has the opportunity to give us this information:
 
-Then, when the user submits this form Accounts makes another update to the salesforce lead for the user, and the user is then “finalized”, at which point salesforce automation should create a Contact for the Lead.
+* Which of the following best describes your role?
+* How are textbooks chosen at your institution?
+* How are you using OpenStax?
+* How are you using OpenStax?
+* Total number of students you teach per semester
+* Books you've used in your courses
+
+However, not all of those fields will show up for the user every time, it depends on what the user selects for the previous field. For example, if the user selects "Other" as their role for the first question, then the only field they will see is "Role name" which they can type in.
+
+Then, when the user submits this form, Accounts makes another update to the salesforce lead for the user, and the user is then “finalized”, at which point salesforce automation should create a Contact for the Lead.
 
 # From the salesforce perspective
 
@@ -89,6 +91,19 @@ Then, when the user submits this form Accounts makes another update to the sales
 
 ## Step 4
 
+
+# From the SheerID perspective
+
+## Step 1
+
+
+## Step 2
+
+
+## Step 3
+
+
+## Step 4
 
 
 ------------------------------
