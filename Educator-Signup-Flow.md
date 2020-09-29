@@ -166,23 +166,3 @@ Subsequently, Accounts makes an API request to SheerID with the `verificationId`
 
 ## Step 4
 N/A
-
-------------------------------
-
-### This is the information that gets posted to salesforce in Step 2
-
-* `FirstName`
-* `LastName`
-* `Phone`
-* `Email`
-* `LeadSource`
-* `Application_Source__c`
-* `Role__c`
-* `OS_Accounts_ID__c`
-* `accounts_uuid_c__c`
-* `Company`
-* `FV_Status__c`
-* `FV_Final__c`
-* `Needs_CS_Review__c`
-* `Newsletter__c`
-* `Newsletter_Opt_In__c`
