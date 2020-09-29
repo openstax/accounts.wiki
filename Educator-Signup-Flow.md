@@ -82,7 +82,7 @@ What happens in the backend:
 What happens in Salesforce:
 - The salesforce automation should now create a Contact for the Lead — using information _from_ the Lead. If the lead's _faculty status_ was set to Approved, then the Contact should be set to `approved_faculty`.
 
-# From the salesforce perspective
+# From the Salesforce perspective
 
 ## Step 1
 Nothing is sent to Salesforce yet.
@@ -136,16 +136,34 @@ In addition to everything already sent in previous steps, this information is se
 # From the SheerID perspective
 
 ## Step 1
-
+N/A
 
 ## Step 2
-
+N/A
 
 ## Step 3
 
+SheerID receives this information from Accounts about a user:
+
+* First name
+* Last name
+* School name
+* School-issued email address
+
+SheerID posts this information to Accounts:
+
+* SheerID `verificationId`
+
+Accounts then makes an API request to SheerID with the `verificationId` in which case SheerID responds back with this information about a user:
+
+* First name
+* Last name
+* School name
+* Email address
+* Current step (which can be `success` for approved, `rejected` for rejected, or `docUpload` for when the user goes into the document upload step which gives the user an opportunity to provide documents that prove that they are actually a faculty member of the school that they claim they are)
 
 ## Step 4
-
+N/A
 
 ------------------------------
 
