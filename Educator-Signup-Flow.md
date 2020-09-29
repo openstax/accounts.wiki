@@ -135,6 +135,8 @@ In addition to everything already sent in previous steps, this information is se
 
 # From the SheerID perspective
 
+All of the interactions with SheerID happen as a background process in Accounts, unbeknown to users.
+
 ## Step 1
 N/A
 
@@ -150,11 +152,11 @@ SheerID receives this information from Accounts about a user:
 * School name
 * School-issued email address
 
-SheerID posts this information to Accounts:
+SheerID in turn responds to Accounts with this information:
 
 * SheerID `verificationId`
 
-Accounts then makes an API request to SheerID with the `verificationId` in which case SheerID responds back with this information about a user:
+Subsequently, Accounts makes an API request to SheerID with the `verificationId`, in which case SheerID responds back with this information about a user:
 
 * First name
 * Last name
