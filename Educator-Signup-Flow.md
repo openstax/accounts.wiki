@@ -51,6 +51,7 @@ The user has the opportunity to type in this information:
 * School name
 * First name
 * Last name
+* ~Email address~ (this field is present but not editable by the user)
 
 
 But do note that the first name, last name, and email address are pre-populated using what information the user previously provided us with in step 1. However, the email address is not editable, and if they edit their first or last name, it will be updated in the background until SheerID posts a web request with that information which, typically, is immediate and happens successfully, but if there is an error, then it could potentially result in data loss; we would never get that user's information.
@@ -60,6 +61,9 @@ The most important piece of information that users have the opportunity to enter
 What happens in the backend:
 - **In the ideal scenario**, the user gets instantly verified by SheerID. SheerID sends us the user’s `Verification ID` in a web request to Accounts
 - Using the SheerID `Verification ID`, we make an API request to gather the user's _verification status_ and their school's official name according to SheerID. If the user updated their first name and/or last name, then we also update those fields in Accounts because we trust SheerID. Then we update the user’s Salesforce Lead with the new and the updated information. The user’s account is not yet “finalized” though, even if they are verified by SheerID, mainly because we do not yet know the books (aka. “subjects”) that they have adopted or are interested in adopting until step 4.
+
+What happens in Salesforce:
+- **In the ideal scenario**, the user's Lead gets updated. The Lead's `FV_Status__c` ("Faculty Verification Status") is set to `confirmed_faculty` and the `Company` (school) name is set to what SheerID reports to us as the user's school name. Also, potentially, the user's first and last name gets updated.
 
 ## Step 4
 
