@@ -180,7 +180,7 @@ N/A
 
 -------------
 
-FAQ
+# FAQ
 1. If a user stops at steps 3 or 4, how do they get back to steps 3 or 4?
 
 The next time they log in they will be redirected, or… also when they try to visit their profile. But most importantly, by design, in os-web at least, they should see a link in the top-right dropdown that says “Finish signing up”.
