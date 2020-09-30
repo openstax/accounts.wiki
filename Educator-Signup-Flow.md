@@ -2,7 +2,7 @@
 
 The educator sign up flow is generally divided into four steps (Sign up, Verify your email, Request faculty verification, Complete your profile), but it interacts with a couple external 3rd party APIs in the background (SheerID and Salesforce). Exactly how and at which point we interact with those APIs is the trickiest part of Accounts for the educator signup flow.
 
-In order to develop a clear understanding of all the parts, I find it better to explain the flow from the different perspectives and then briefly explain in summary.
+In order to develop a clear understanding of all the parts, I find it better to explain the flow from the different perspectives.
 
 # From the frontend perspective
 
