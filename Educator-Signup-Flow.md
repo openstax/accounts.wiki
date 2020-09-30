@@ -59,11 +59,18 @@ But do note that the first name, last name, and email address are pre-populated 
 The most important piece of information that users have the opportunity to enter in this screen is their school’s name. The school name must correspond to the school that provided their email address.
 
 What happens in the backend:
-- **In the ideal scenario**, the user gets instantly verified by SheerID. SheerID sends us the user’s `Verification ID` in a web request to Accounts
+- **In the ideal scenario**, the user gets instantly verified by SheerID.
+- SheerID sends us the user’s `Verification ID` in a web request to Accounts.
 - Using the SheerID `Verification ID`, we make an API request to gather the user's _verification status_ and their school's official name according to SheerID. If the user updated their first name and/or last name, then we also update those fields in Accounts because we trust SheerID. Then we update the user’s Salesforce Lead with the new and the updated information. The user’s account is not yet “finalized” though, even if they are verified by SheerID, mainly because we do not yet know the books (aka. “subjects”) that they have adopted or are interested in adopting until step 4.
+
+However, in the scenario that the user resides in a different country which is not supported by SheerID (and therefore is not an option in the Country dropdown), then the user will click on a link underneath the Country field which sends them to step 4, effectively skipping step 3.
+
+Or, in the scenario that the user is a homeschool educator and therefore cannot find their school (because SheerID does not support homeschools), then the user will click on a link underneath the School name field which sends them to step 4, effectively skipping step 3.
 
 What happens in Salesforce:
 - **In the ideal scenario**, the user's Lead gets updated. The Lead's `FV_Status__c` ("Faculty Verification Status") is set to `confirmed_faculty` and the `Company` (school) name is set to what SheerID reports to us as the user's school name. Also, potentially, the user's first and last name gets updated.
+
+In the less-than-ideal scenarios, no updates will be made to Salesforce yet, but the user _will_ need to be manually verified by our Customer Service team after completing step 4, so the user's `needs_cs_review` attribute (`Needs_CS_Review__c` field in salesforce) will be set to `true`.
 
 ## Step 4
 
