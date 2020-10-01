@@ -51,3 +51,11 @@ Salesforce receives a new Lead with the following information:
 
 
 # Student signup flow using a social network
+The student social signup flow using a social network is pretty straightforward in the ideal scenario, but it gets tricky if we recognize the email address that's coming from the social network or if the user already had an Account in the legacy flow (but not in the new flow) and is just trying to log in. To steer clear of any confusion, I'll explain what happens under the different scenarios.
+
+## When we have never seen this user's social network (ID) nor their email address
+
+
+## When we already this user's social network (ID) on file
+
+## When we don't have this user's social network (ID) on file, but we recognize the email address
