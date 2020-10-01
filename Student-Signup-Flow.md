@@ -72,5 +72,17 @@ user.save
 ```
 
 ## When we already this user's social network (ID) on file
+In this case, we will actually just log in the user found the `Authentication`'s `uid` and `provider` name.
+
+In the backend, this is what the code would look like:
+
+```
+user = Authentication.find_or_initialize_by(provider: 'Google', uid: '123abc').user
+```
 
 ## When we don't have this user's social network (ID) on file, but we recognize the email address
+If we cannot find a user by their `Authentication`'s `uid`, then we can search for a user by the email address that we got from the social network (if we got one). In this case, this is what the code could look like:
+
+```
+EmailAddress.where(value: oauth_data.email).verified.with_users.map(&:user).first
+```
