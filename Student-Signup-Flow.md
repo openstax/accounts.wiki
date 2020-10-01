@@ -51,10 +51,25 @@ Salesforce receives a new Lead with the following information:
 
 
 # Student signup flow using a social network
-The student social signup flow using a social network is pretty straightforward in the ideal scenario, but it gets tricky if we don't recognize the social network application's UID but we do recognize the email address that's coming from the social network or if the user already had an Account in the legacy flow (but not in the new flow) and is just trying to log in. To steer clear of any confusion, I'll explain what happens under the different scenarios.
+The student signup flow using a social network is pretty straightforward in the ideal scenario, but it gets tricky if we don't recognize the social network application's UID but we do recognize the email address that's coming from the social network or if the user already had an Account in the legacy flow (but not in the new flow) and is just trying to log in. To steer clear of any confusion, I'll explain what happens under the different scenarios.
+
+Also, while the technical depth of how OAuth works is so far and wide, from a practical perspective—as far as we're concerned in Accounts—there are only two pieces that matter most:
+
+- The `uid` ("unique ID")
+- The `provider` name (ie. "Facebook" or "Google")
+
+The email address and the user's name are secondary pieces of information. Social networks don't even always provide us with the user's email address (if the user does not give us access to read it) and the name is editable by the user in Accounts.
 
 ## When we have never seen this user's social network (ID) nor their email address
+This is the ideal scenario. In this case, we will create a new database record (`Authentication`) with the given `uid` which is unique to every user per application and the `provider` name like "Facebook" or "Google", at the same time that we create a new user record and attach the user record to the new `Authentication`. We set the new user's `state` to "unverified", and if we got an email address from the social network, we store it as "verified" because we trust that social networks have already verified users' email address.
 
+In the backend, in the simplest case, this is what the code would look like:
+
+```
+user = User.new(state: 'unverified', role: 'student', first_name: 'Elon', last_name: 'Musk')
+authentication = Authentication.new(uid: '123abc', provider: 'Google')
+user.save
+```
 
 ## When we already this user's social network (ID) on file
 
