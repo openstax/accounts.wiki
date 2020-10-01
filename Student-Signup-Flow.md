@@ -86,3 +86,5 @@ If we cannot find a user by their `Authentication`'s `uid`, then we can search f
 ```
 EmailAddress.where(value: oauth_data.email).verified.with_users.map(&:user).first
 ```
+
+And then we just log in that user.
