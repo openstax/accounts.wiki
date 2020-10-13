@@ -18,3 +18,9 @@ What `EducatorSignup::VerifyEducator` does is it gets the user's verification de
 And then it updates the `User` record with that information which we trust to be accurate while changing the user's `faculty_status` to "confirmed_faculty".
 
 Sometimes, when users are not instantly verified, they may go to the "docUpload" SheerID step. In that case, Accounts just stores the user's `sheerid_verification_id`, sets the user's `faculty_status` to "pending_faculty", stores the `sheerid_reported_school`, as well as the first and last name. Users have three opportunities to submit a document that serves as proof of their identity and after the third time being rejected, their faculty status changes to "rejected_faculty" in which case we will allow them to submit their information for review by our own Customer Support team.
+
+
+### Important links
+- SheerID verification steps: https://developer.sheerid.com/concepts#steps
+- Diagram to the Teacher flow in SheerID: https://developer.sheerid.com/reference#teacher-flow
+- SheerID API reference: https://developer.sheerid.com/reference#teacher
