@@ -9,8 +9,12 @@ The way that SheerID lets us know when there is a new user in the verification p
 In the ideal scenario, our users are instantly verified by SheerID, in which case the user's SheerID verification `currentStep` will be "success". At that point, the [VerifyEducator](https://github.com/openstax/accounts/blob/35629624f3569327afa552900490e72d2372ae51/app/routines/newflow/educator_signup/verify_educator.rb#L5) class handles the request.
 
 What `EducatorSignup::VerifyEducator` does is it gets the user's verification details. That is, the:
-- `currentStep` (either "success" or "docUpload" or "rejected"
+- `currentStep` (either "success" or "docUpload" or "rejected")
 - `firstName`
 - `lastName`
 - `email`
 - `organization.name`
+
+And then it updates the `User` record with that information which we trust to be accurate while changing the user's `faculty_status` to "confirmed_faculty".
+
+Sometimes, when users are not instantly verified, they may go to the "docUpload" SheerID step. In that case, Accounts just stores the user's `sheerid_verification_id`, sets the user's `faculty_status` to "pending_faculty", stores the `sheerid_reported_school`, as well as the first and last name. Users have three opportunities to submit a document that serves as proof of their identity and after the third time being rejected, their faculty status changes to "rejected_faculty" in which case we will allow them to submit their information for review by our own Customer Support team.
