@@ -29,3 +29,4 @@ Sometimes, when users are not instantly verified, they may go to the "docUpload"
 - `EducatorSignup::ProcessSheeridWebhookRequest` https://github.com/openstax/accounts/blob/660711e8985fa40e0fddc531f0115d7746048eac/app/routines/newflow/educator_signup/process_sheerid_webhook_request.rb#L5
 - `EducatorSignupController#sheerid_webhook` https://github.com/openstax/accounts/blob/660711e8985fa40e0fddc531f0115d7746048eac/app/controllers/newflow/educator_signup_controller.rb#L112-L132
 - `EducatorSignupController::VerifyEducator` https://github.com/openstax/accounts/blob/660711e8985fa40e0fddc531f0115d7746048eac/app/routines/newflow/educator_signup/verify_educator.rb#L5
+- `SheeridAPI::Request` https://github.com/openstax/accounts/blob/660711e8985fa40e0fddc531f0115d7746048eac/lib/sheerid_api/request.rb#L1-L2
