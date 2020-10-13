@@ -6,5 +6,6 @@
 * [[Login Flow]]
 * [[Scheduled sync with salesforce]]
 * [[SheerID API for educator verification]]
+* [[Geolocation API for GDPR compliance]]
 * [[Google Analytics Usage]]
 * [[Oauth Applications Documentation]]
