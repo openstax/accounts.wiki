@@ -4,5 +4,6 @@
 * [[Educator Signup Flow]]
 * [[Student Signup Flow]]
 * [[Login Flow]]
+* [[Scheduled sync with salesforce]]
 * [[Google Analytics Usage]]
 * [[Oauth Applications Documentation]]
