@@ -15,7 +15,7 @@ What `EducatorSignup::VerifyEducator` does is it gets the user's verification de
 - `email`
 - `organization.name`
 
-And then it updates the `User` record with that information which we trust to be accurate while changing the user's `faculty_status` to "confirmed_faculty".
+And then it updates the `User` record with that information which we trust to be accurate while changing the user's `faculty_status` to "confirmed_faculty". At this point, when the user is verified, we update the user's Salesforce Lead with all the information we have about the user (see [EducatorSignup::UpdateSalesforceLead](https://github.com/openstax/accounts/blob/660711e8985fa40e0fddc531f0115d7746048eac/app/routines/newflow/educator_signup/update_salesforce_lead.rb#L3))
 
 Sometimes, when users are not instantly verified, they may go to the "docUpload" SheerID step. In that case, Accounts just stores the user's `sheerid_verification_id`, sets the user's `faculty_status` to "pending_faculty", stores the `sheerid_reported_school`, as well as the first and last name. Users have three opportunities to submit a document that serves as proof of their identity and after the third time being rejected, their faculty status changes to "rejected_faculty" in which case we will allow them to submit their information for review by our own Customer Support team.
 
