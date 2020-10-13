@@ -24,3 +24,8 @@ Sometimes, when users are not instantly verified, they may go to the "docUpload"
 - SheerID verification steps: https://developer.sheerid.com/concepts#steps
 - Diagram to the Teacher flow in SheerID: https://developer.sheerid.com/reference#teacher-flow
 - SheerID API reference: https://developer.sheerid.com/reference#teacher
+
+### Relevant pieces of code
+- `EducatorSignup::ProcessSheeridWebhookRequest` https://github.com/openstax/accounts/blob/660711e8985fa40e0fddc531f0115d7746048eac/app/routines/newflow/educator_signup/process_sheerid_webhook_request.rb#L5
+- `EducatorSignupController#sheerid_webhook` https://github.com/openstax/accounts/blob/660711e8985fa40e0fddc531f0115d7746048eac/app/controllers/newflow/educator_signup_controller.rb#L112-L132
+- `EducatorSignupController::VerifyEducator` https://github.com/openstax/accounts/blob/660711e8985fa40e0fddc531f0115d7746048eac/app/routines/newflow/educator_signup/verify_educator.rb#L5
