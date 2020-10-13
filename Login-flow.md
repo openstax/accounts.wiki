@@ -26,3 +26,13 @@ The user has two ways to log in: using Facebook or using Google (for educators i
 
 ## What happens in the backend
 At a high level, the omniauth gem takes care of all the OAuth back and forth and just gives us the `provider` name and the `uid` unique ID which we use to find a user. If the user had not authenticated successfully with Facebook/Google, then omniauth wouldn't have given us the `uid` and `provider`, so when we do get it, we trust that the user owns that account.
+
+```
+      elsif (outputs.authentication = Authentication.find_by(provider: @oauth_provider, uid: @oauth_uid))
+        # User found with the given authentication.
+        # We will log them in.
+```
+
+The relevant pieces of code:
+- https://github.com/openstax/accounts/blob/35629624f3569327afa552900490e72d2372ae51/app/controllers/newflow/social_auth_controller.rb#L12-L82
+- https://github.com/openstax/accounts/blob/35629624f3569327afa552900490e72d2372ae51/app/handlers/newflow/oauth_callback.rb#L42-L44
