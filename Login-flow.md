@@ -17,4 +17,12 @@ Then, in order to check the password that the user typed in, we basically use th
  
 
 # Social Login
+Summary: Logging in with a social network—to the end user—is a one-click operation. In the backend at a high level—thanks to the `omniauth` gem—it is pretty simple. Where the code in Accounts gets a little more complicated is in the case that we don't recognize the social provider by its name and unique ID, so we have to make use of the email address in which case we might sign up a new user instead of logging in.
 
+In this wiki we'll focus on the simple case that we recognize a user's social provider so we just log them in.
+
+## What happens in the frontend
+The user has two ways to log in: using Facebook or using Google (for educators it tends to be Gsuite, not the regular Gmail). Click, and the user gets redirected back to the app they came from (like openstax.org or Tutor at tutor.openstax.org).
+
+## What happens in the backend
+At a high level, the omniauth gem takes care of all the OAuth back and forth and just gives us the `provider` name and the `uid` unique ID which we use to find a user. If the user had not authenticated successfully with Facebook/Google, then omniauth wouldn't have given us the `uid` and `provider`, so when we do get it, we trust that the user owns that account.
