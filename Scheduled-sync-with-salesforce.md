@@ -8,6 +8,17 @@ It does is the following:
 - For users who do not yet have a Contact ID, looks for any leads with the given user's email address. If we find any, we check their lead's `Status`, and if all their leads have the status as "Converted", then it means that the user has been rejected as faculty.
 - For all other users who we don't have a contact or a lead for in SF, we change their `User` `faculty_status` to "no_faculty_info".
 
+Here's the schedule on which it runs: https://github.com/openstax/accounts/blob/660711e8985fa40e0fddc531f0115d7746048eac/config/schedule.rb#L12-L18
+
+```rake
+every '5,35 * * * *' do
+  runner <<-CMD
+    OpenStax::RescueFrom.this{
+      UpdateUserSalesforceInfo.call(allow_error_email: Time.zone.now.hour == 0 && Time.zone.now.min < 10)
+    }
+  CMD
+end
+```
 
 ## Gems used
 - [openstax_salesforce](https://rubygems.org/gems/openstax_salesforce) (Interface gem for accessing OpenStax's Salesforce instance)
