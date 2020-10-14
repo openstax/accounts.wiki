@@ -10,7 +10,7 @@ It does is the following:
 
 
 ## Gems used
-- [openstax_salesforce](https://rubygems.org/gems/openstax_salesforce) Interface gem for accessing OpenStax's Salesforce instance
+- [openstax_salesforce](https://rubygems.org/gems/openstax_salesforce) (Interface gem for accessing OpenStax's Salesforce instance)
 which uses [openstax_active_force](https://rubygems.org/gems/openstax_active_force) (Use SalesForce as an ActiveModel) which in turn uses [restforce](https://rubygems.org/gems/restforce) (A lightweight Ruby client for the Salesforce REST API)
 
 
