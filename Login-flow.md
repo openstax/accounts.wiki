@@ -36,3 +36,9 @@ At a high level, the omniauth gem takes care of all the OAuth back and forth and
 The relevant pieces of code:
 - https://github.com/openstax/accounts/blob/35629624f3569327afa552900490e72d2372ae51/app/controllers/newflow/social_auth_controller.rb#L12-L82
 - https://github.com/openstax/accounts/blob/35629624f3569327afa552900490e72d2372ae51/app/handlers/newflow/oauth_callback.rb#L42-L44
+
+Gems used:
+- https://rubygems.org/gems/omniauth A generalized Rack framework for multiple-provider authentication.
+- https://rubygems.org/gems/omniauth-facebook Facebook OAuth2 Strategy for OmniAuth
+- https://rubygems.org/gems/omniauth-google-oauth2 A Google OAuth2 strategy for OmniAuth 1.x. This allows you to login to Google with your ruby app.
+- https://rubygems.org/gems/omniauth-identity Internal authentication handlers for OmniAuth.
