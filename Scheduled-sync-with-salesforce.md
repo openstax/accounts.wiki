@@ -14,4 +14,42 @@ It does is the following:
 which uses [openstax_active_force](https://rubygems.org/gems/openstax_active_force) (Use SalesForce as an ActiveModel) which in turn uses [restforce](https://rubygems.org/gems/restforce) (A lightweight Ruby client for the Salesforce REST API)
 
 
+## This is the most relevant chunk of code
+```ruby
 
+    # Go through all users that don't yet have a Salesforce Contact ID and populate their
+    # salesforce info when they have verified emails that match SF data.
+
+    @contacts_by_email.keys.each_slice(1000) do |emails|
+      # eager_load by default produces a LEFT OUTER JOIN
+      # But we can use an INNER JOIN here since we have a WHERE condition on contact_infos
+      # So we use joins to convert the LEFT OUTER JOIN to an INNER JOIN
+      User.activated.joins(:contact_infos)
+          .eager_load(:contact_infos)
+          .where(salesforce_contact_id: nil)
+          .where( ci_table[:value].lower.in(emails) )
+          .where( ci_table[:verified].eq(true).or(ci_table[:is_school_issued].eq(true)) )
+          .each do |user|
+
+        begin
+          # The query above limits us to only verified email addresses
+          # eager_load ensures only the verified email addresses are returned
+
+          contacts = user.contact_infos
+                         .map{|ci| @contacts_by_email[ci.value.downcase]}
+                         .uniq
+
+          if contacts.size > 1
+            error!(message: "More than one SF contact (#{contacts.map(&:id).join(', ')}) " \
+                            "for user #{user.id}")
+          else
+            contact = contacts.first
+            cache_contact_data_in_user!(contact, user)
+          end
+        rescue StandardError => ee
+          error!(exception: ee, user: user)
+        end
+      end
+    end
+
+```
