@@ -8,4 +8,4 @@ The `User` model has an attribute `is_not_gdpr_location` where we store that inf
 
 The relevant pieces of code are: 
 - The user API action [Api::V1::UsersController#show](https://github.com/openstax/accounts/blob/660711e8985fa40e0fddc531f0115d7746048eac/app/controllers/api/v1/users_controller.rb#L117-L119) 
-- The service object [SetGdprData](https://github.com/openstax/accounts/blob/660711e8985fa40e0fddc531f0115d7746048eac/lib/set_gdpr_data.rb#L3-L5)
+- The service object [SetGdprData](https://github.com/openstax/accounts/blob/660711e8985fa40e0fddc531f0115d7746048eac/lib/set_gdpr_data.rb#L3-L5) and [here](https://github.com/openstax/accounts/blob/660711e8985fa40e0fddc531f0115d7746048eac/lib/set_gdpr_data.rb#L66-L74) is where the actual API request is made.
