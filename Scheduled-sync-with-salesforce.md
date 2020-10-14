@@ -14,7 +14,9 @@ It does is the following:
 which uses [openstax_active_force](https://rubygems.org/gems/openstax_active_force) (Use SalesForce as an ActiveModel) which in turn uses [restforce](https://rubygems.org/gems/restforce) (A lightweight Ruby client for the Salesforce REST API)
 
 
-## This is the most relevant chunk of code
+### This is the most relevant chunk of code
+https://github.com/openstax/accounts/blob/35629624f3569327afa552900490e72d2372ae51/app/routines/update_user_salesforce_info.rb#L54-L84
+
 ```ruby
 
     # Go through all users that don't yet have a Salesforce Contact ID and populate their
