@@ -9,7 +9,7 @@ ContactInfo.verified.where(value: email).preload(:user).tap do |matches|
 end
 ```
 
-Then, in order to check the password that the user typed in, we basically use the gem `bcrypt`. `bcrypt` provides a secure way to store and then check for correct passwords. `bcrypt` defines an `authenticate` method on the `Identity` model, and all you need to provide is the user's id and the password, like so: 
+Then, in order to check the password that the user typed in, we basically use the gem `bcrypt`. `bcrypt` provides a secure way to store and then check for correct passwords using the `authenticate` method which compares users' provided password against the `password_digest` we've stored on sign up. `bcrypt` defines an `authenticate` method on the `Identity` model, and all you need to provide is the user's id and the password, like so: 
 
 ```Identity.authenticate({ user_id: user&.id }, login_form_params.password)```
  
