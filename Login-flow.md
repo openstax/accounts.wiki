@@ -13,6 +13,8 @@ Then, in order to check the password that the user typed in, we basically use th
 
 ```Identity.authenticate({ user_id: user&.id }, login_form_params.password)```
  
+#### Side note
+One thing we do differently from what is advised as the most secure way of authenticating users is: we let our users know whether they've just entered the wrong password for an account which in fact does exist in our database, or if there is not a (verified) account associated with the provided email or username. This is a tradeoff we make in order to be more friendly with our users but at the same time, we do have rate limiting in place so the security risk is minimal.
 
 # Social Login
 Summary: Logging in with a social network—to the end user—is a one-click operation. In the backend at a high level—thanks to the `omniauth` gem—it is pretty simple. Where the code in Accounts gets a little more complicated is in the case that we don't recognize the social provider by its name and unique ID, so we have to make use of the email address in which case we might sign up a new user instead of logging in.
