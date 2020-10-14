@@ -25,7 +25,7 @@ end
 which uses [openstax_active_force](https://rubygems.org/gems/openstax_active_force) (Use SalesForce as an ActiveModel) which in turn uses [restforce](https://rubygems.org/gems/restforce) (A lightweight Ruby client for the Salesforce REST API)
 
 
-### These are the most important model from the openstax_salesforce gem we use
+### These are the most important models from the openstax_salesforce gem we use
 - Lead https://github.com/openstax/openstax_salesforce/blob/master/lib/openstax/salesforce/remote/lead.rb
 - Contact https://github.com/openstax/openstax_salesforce/blob/master/lib/openstax/salesforce/remote/contact.rb
 
